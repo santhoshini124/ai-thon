@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Campus Assistant</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #004aad;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card h3 {
+      margin: 10px 0;
+      color: #004aad;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .output {
+      background: white;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      min-height: 120px;
+      font-size: 16px;
+      color: #333;
+      display: none;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #004aad;
+      color: white;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>🚀 Smart Campus Assistant</header>
+
+  <!-- Feature cards -->
+  <div class="container">
+    <div class="card" onclick="showFeature('schedule')">
+      <h3>📅 Class Schedule</h3>
+      <p>View today’s classes and timings.</p>
+    </div>
+    <div class="card" onclick="showFeature('library')">
+      <h3>📚 Library Info</h3>
+      <p>Check timings and available books.</p>
+    </div>
+    <div class="card" onclick="showFeature('dining')">
+      <h3>🍴 Dining Menu</h3>
+      <p>See today’s mess and cafeteria menu.</p>
+    </div>
+    <div class="card" onclick="showFeature('admin')">
+      <h3>🏢 Admin Services</h3>
+      <p>Get office hours, forms, and notices.</p>
+    </div>
+    <div class="card" onclick="showFeature('events')">
+      <h3>🎉 Campus Events</h3>
+      <p>Stay updated with upcoming events.</p>
+    </div>
+    <div class="card" onclick="showFeature('transport')">
+      <h3>🚌 Transport Info</h3>
+      <p>Find bus routes and timings.</p>
+    </div>
+    <div class="card" onclick="showFeature('map')">
+      <h3>🗺 Campus Map</h3>
+      <p>Navigate buildings and facilities.</p>
+    </div>
+    <div class="card" onclick="showFeature('support')">
+      <h3>💡 Student Support</h3>
+      <p>Access FAQs and faculty contacts.</p>
+    </div>
+    <div class="card" onclick="showFeature('finance')">
+      <h3>💰 Finance Manager</h3>
+      <p>Track fees, dues, and scholarships.</p>
+    </div>
+    <div class="card" onclick="showFeature('wellness')">
+      <h3>❤️ Wellness Monitor</h3>
+      <p>Check your mood & get recommendations.</p>
+    </div>
+  </div>
+
+  <!-- Output area -->
+  <div id="output" class="output"></div>
+
+  <footer>© 2025 Smart Campus Assistant | Made with ❤️</footer>
+
+  <script>
+    function showFeature(feature) {
+      let messages = {
+        schedule: "<h2>📅 Class Schedule</h2><ul><li>10 AM - Artificial Intelligence</li><li>1 PM - Web Development</li><li>3 PM - Data Science</li></ul>",
+        library: "<h2>📚 Library Info</h2><p>Open: 9 AM - 8 PM<br>Available Seats: 120<br>New Arrivals: Machine Learning by Tom Mitchell</p>",
+        dining: "<h2>🍴 Dining Menu</h2><p>Today’s Menu:<br>✔ Veg Biryani<br>✔ Paneer Curry<br>✔ Salad<br>✔ Ice Cream</p>",
+        admin: "<h2>🏢 Admin Services</h2><p>Office Hours: 10 AM - 5 PM<br>Forms available online<br>Contact: admin@campus.edu</p>",
+        events: "<h2>🎉 Upcoming Events</h2><ul><li>Hackathon – 15th Sept</li><li>Cultural Fest – 25th Sept</li><li>Sports Meet – 30th Sept</li></ul>",
+        transport: "<h2>🚌 Transport Info</h2><p>Next Bus: 8:30 AM from Main Gate to Hostel<br>Route Map available at Transport Office</p>",
+        map: "<h2>🗺 Campus Map</h2><p>Feature coming soon! Use the campus navigation app meantime.</p>",
+        support: "<h2>💡 Student Support</h2><p>IT Support: support@campus.edu<br>Helpline: 123-456-7890<br>FAQs available on portal.</p>",
+        finance: "<h2>💰 Finance Manager</h2><p>Pending Dues: ₹2,500<br>Scholarship Credited: ₹10,000<br>Next Fee Payment: 1st Oct</p>",
+        wellness: "<h2>❤️ Wellness Monitor</h2><p>How are you feeling today?<br>💡 Tip: Stay hydrated & take short breaks while studying.</p>"
+      };
+
+      let outputDiv = document.getElementById("output");
+      outputDiv.style.display = "block";
+      outputDiv.innerHTML = messages[feature];
+    }
+  </script>
+
+</body>
+</html>
